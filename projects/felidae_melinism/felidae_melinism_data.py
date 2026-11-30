@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from scipy import stats
 
@@ -12,8 +13,8 @@ felidae = traits[traits["Family.1.2"] == "Felidae"]
 felidae = felidae[~felidae["IUCN.Status.1.2"].isin(EXTINCT_STATUSES)]
 
 felidae = felidae.merge(pd.read_csv(MUTATIONS_CSV)[["Binomial.1.2", "melanism"]], on="Binomial.1.2")
-melanistic_mass = felidae.loc[felidae["melanism"] == 1, "Mass.g"]
-other_mass = felidae.loc[felidae["melanism"] == 0, "Mass.g"]
+melanistic_mass = np.log(felidae.loc[felidae["melanism"] == 1, "Mass.g"])
+other_mass = np.log(felidae.loc[felidae["melanism"] == 0, "Mass.g"])
 
 print(stats.shapiro(melanistic_mass))
 print(stats.shapiro(other_mass))
